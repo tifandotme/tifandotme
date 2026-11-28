@@ -16,11 +16,11 @@
 recent activity:
 
 <!--START_SECTION:activity-->
-1. 💪 Opened PR [#1](https://github.com/krashnakant/borders-native/pull/1) in [krashnakant/borders-native](https://github.com/krashnakant/borders-native)
-2. ❗ Opened issue [#6191](https://github.com/jesseduffield/lazygit/issues/6191) in [jesseduffield/lazygit](https://github.com/jesseduffield/lazygit)
-3. ❗ Opened issue [#5883](https://github.com/herdrdev/herdr/issues/5883) in [herdrdev/herdr](https://github.com/herdrdev/herdr)
-4. 🗣 Commented on [#1819](https://github.com/abue-ammar/tinycast/issues/1819#issuecomment-6687282087) in [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast)
-5. ❗ Opened issue [#1819](https://github.com/abue-ammar/tinycast/issues/1819) in [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast)
+1. 🎉 Merged PR [#587](https://github.com/kvndrsslr/sketchybar-app-font/pull/587) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
+2. 💪 Opened PR [#587](https://github.com/kvndrsslr/sketchybar-app-font/pull/587) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
+3. 🎉 Merged PR [#586](https://github.com/kvndrsslr/sketchybar-app-font/pull/586) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
+4. 💪 Opened PR [#586](https://github.com/kvndrsslr/sketchybar-app-font/pull/586) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
+5. 💪 Opened PR [#1](https://github.com/krashnakant/borders-native/pull/1) in [krashnakant/borders-native](https://github.com/krashnakant/borders-native)
 <!--END_SECTION:activity-->
 <br/><br/>
 <details>
