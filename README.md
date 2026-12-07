@@ -16,11 +16,11 @@
 recent activity:
 
 <!--START_SECTION:activity-->
-1. 🎉 Merged PR [#587](https://github.com/kvndrsslr/sketchybar-app-font/pull/587) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
-2. 💪 Opened PR [#587](https://github.com/kvndrsslr/sketchybar-app-font/pull/587) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
-3. 🎉 Merged PR [#586](https://github.com/kvndrsslr/sketchybar-app-font/pull/586) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
-4. 💪 Opened PR [#586](https://github.com/kvndrsslr/sketchybar-app-font/pull/586) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
-5. 💪 Opened PR [#1](https://github.com/krashnakant/borders-native/pull/1) in [krashnakant/borders-native](https://github.com/krashnakant/borders-native)
+1. ❗ Opened issue [#1171](https://github.com/Effect-TS/tsgo/issues/1171) in [Effect-TS/tsgo](https://github.com/Effect-TS/tsgo)
+2. 🎉 Merged PR [#587](https://github.com/kvndrsslr/sketchybar-app-font/pull/587) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
+3. 💪 Opened PR [#587](https://github.com/kvndrsslr/sketchybar-app-font/pull/587) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
+4. 🎉 Merged PR [#586](https://github.com/kvndrsslr/sketchybar-app-font/pull/586) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
+5. 💪 Opened PR [#586](https://github.com/kvndrsslr/sketchybar-app-font/pull/586) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
 <!--END_SECTION:activity-->
 <br/><br/>
 <details>
