@@ -16,11 +16,11 @@
 recent activity:
 
 <!--START_SECTION:activity-->
-1. 🗣 Commented on [#50](https://github.com/tifandotme/pi-extensions/pull/50#issuecomment-7609825974) in [tifandotme/pi-extensions](https://github.com/tifandotme/pi-extensions)
-2. 🗣 Commented on [#51](https://github.com/tifandotme/pi-extensions/pull/51#issuecomment-7609825144) in [tifandotme/pi-extensions](https://github.com/tifandotme/pi-extensions)
-3. ❗ Opened issue [#451](https://github.com/zenbu-labs/terminal-browser/issues/451) in [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser)
-4. ❗ Opened issue [#1171](https://github.com/Effect-TS/tsgo/issues/1171) in [Effect-TS/tsgo](https://github.com/Effect-TS/tsgo)
-5. 🎉 Merged PR [#587](https://github.com/kvndrsslr/sketchybar-app-font/pull/587) in [kvndrsslr/sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)
+1. ❗ Opened issue [#13215](https://github.com/windmill-labs/windmill/issues/13215) in [windmill-labs/windmill](https://github.com/windmill-labs/windmill)
+2. 🗣 Commented on [#50](https://github.com/tifandotme/pi-extensions/pull/50#issuecomment-7609825974) in [tifandotme/pi-extensions](https://github.com/tifandotme/pi-extensions)
+3. 🗣 Commented on [#51](https://github.com/tifandotme/pi-extensions/pull/51#issuecomment-7609825144) in [tifandotme/pi-extensions](https://github.com/tifandotme/pi-extensions)
+4. ❗ Opened issue [#451](https://github.com/zenbu-labs/terminal-browser/issues/451) in [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser)
+5. ❗ Opened issue [#1171](https://github.com/Effect-TS/tsgo/issues/1171) in [Effect-TS/tsgo](https://github.com/Effect-TS/tsgo)
 <!--END_SECTION:activity-->
 <br/><br/>
 <details>
