@@ -16,11 +16,11 @@
 recent activity:
 
 <!--START_SECTION:activity-->
-1. ❗ Opened issue [#231](https://github.com/tailscale/tsidp/issues/231) in [tailscale/tsidp](https://github.com/tailscale/tsidp)
-2. 🔒 Closed issue [#13215](https://github.com/windmill-labs/windmill/issues/13215) in [windmill-labs/windmill](https://github.com/windmill-labs/windmill)
-3. 🗣 Commented on [#13215](https://github.com/windmill-labs/windmill/issues/13215#issuecomment-7825810610) in [windmill-labs/windmill](https://github.com/windmill-labs/windmill)
-4. ❌ Closed PR [#37](https://github.com/tifandotme/tifan.me/pull/37) in [tifandotme/tifan.me](https://github.com/tifandotme/tifan.me)
-5. 🗣 Commented on [#37](https://github.com/tifandotme/tifan.me/pull/37#issuecomment-7795610539) in [tifandotme/tifan.me](https://github.com/tifandotme/tifan.me)
+1. 🎉 Merged PR [#53](https://github.com/tifandotme/pi-extensions/pull/53) in [tifandotme/pi-extensions](https://github.com/tifandotme/pi-extensions)
+2. 🎉 Merged PR [#38](https://github.com/tifandotme/tifan.me/pull/38) in [tifandotme/tifan.me](https://github.com/tifandotme/tifan.me)
+3. 🎉 Merged PR [#1](https://github.com/tifandotme/tifandotme/pull/1) in [tifandotme/tifandotme](https://github.com/tifandotme/tifandotme)
+4. 💪 Opened PR [#53](https://github.com/tifandotme/pi-extensions/pull/53) in [tifandotme/pi-extensions](https://github.com/tifandotme/pi-extensions)
+5. 💪 Opened PR [#38](https://github.com/tifandotme/tifan.me/pull/38) in [tifandotme/tifan.me](https://github.com/tifandotme/tifan.me)
 <!--END_SECTION:activity-->
 <br/><br/>
 <details>
