@@ -16,11 +16,11 @@
 recent activity:
 
 <!--START_SECTION:activity-->
-1. ❌ Closed PR [#1](https://github.com/tifandotme/nprogress/pull/1) in [tifandotme/nprogress](https://github.com/tifandotme/nprogress)
-2. 🗣 Commented on [#1](https://github.com/tifandotme/nprogress/pull/1#issuecomment-7890227818) in [tifandotme/nprogress](https://github.com/tifandotme/nprogress)
-3. ❌ Closed PR [#2](https://github.com/tifandotme/tifandotme/pull/2) in [tifandotme/tifandotme](https://github.com/tifandotme/tifandotme)
-4. 🗣 Commented on [#2](https://github.com/tifandotme/tifandotme/pull/2#issuecomment-7890227072) in [tifandotme/tifandotme](https://github.com/tifandotme/tifandotme)
-5. ❌ Closed PR [#54](https://github.com/tifandotme/pi-extensions/pull/54) in [tifandotme/pi-extensions](https://github.com/tifandotme/pi-extensions)
+1. 🎉 Merged PR [#3](https://github.com/tifandotme/tifandotme/pull/3) in [tifandotme/tifandotme](https://github.com/tifandotme/tifandotme)
+2. 🎉 Merged PR [#55](https://github.com/tifandotme/pi-extensions/pull/55) in [tifandotme/pi-extensions](https://github.com/tifandotme/pi-extensions)
+3. 🎉 Merged PR [#40](https://github.com/tifandotme/tifan.me/pull/40) in [tifandotme/tifan.me](https://github.com/tifandotme/tifan.me)
+4. 💪 Opened PR [#3](https://github.com/tifandotme/tifandotme/pull/3) in [tifandotme/tifandotme](https://github.com/tifandotme/tifandotme)
+5. 💪 Opened PR [#55](https://github.com/tifandotme/pi-extensions/pull/55) in [tifandotme/pi-extensions](https://github.com/tifandotme/pi-extensions)
 <!--END_SECTION:activity-->
 <br/><br/>
 <details>
