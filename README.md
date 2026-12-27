@@ -16,11 +16,11 @@
 recent activity:
 
 <!--START_SECTION:activity-->
-1. 🎉 Merged PR [#1](https://github.com/tifandotme/pounce/pull/1) in [tifandotme/pounce](https://github.com/tifandotme/pounce)
-2. 💪 Opened PR [#1](https://github.com/tifandotme/pounce/pull/1) in [tifandotme/pounce](https://github.com/tifandotme/pounce)
-3. 🎉 Merged PR [#63](https://github.com/tifandotme/pi-extensions/pull/63) in [tifandotme/pi-extensions](https://github.com/tifandotme/pi-extensions)
-4. 🎉 Merged PR [#65](https://github.com/tifandotme/pi-extensions/pull/65) in [tifandotme/pi-extensions](https://github.com/tifandotme/pi-extensions)
-5. 🎉 Merged PR [#4](https://github.com/tifandotme/dotfiles/pull/4) in [tifandotme/dotfiles](https://github.com/tifandotme/dotfiles)
+1. 🎉 Merged PR [#7](https://github.com/tifandotme/dotfiles/pull/7) in [tifandotme/dotfiles](https://github.com/tifandotme/dotfiles)
+2. 💪 Opened PR [#7](https://github.com/tifandotme/dotfiles/pull/7) in [tifandotme/dotfiles](https://github.com/tifandotme/dotfiles)
+3. 🎉 Merged PR [#6](https://github.com/tifandotme/dotfiles/pull/6) in [tifandotme/dotfiles](https://github.com/tifandotme/dotfiles)
+4. 💪 Opened PR [#6](https://github.com/tifandotme/dotfiles/pull/6) in [tifandotme/dotfiles](https://github.com/tifandotme/dotfiles)
+5. 🎉 Merged PR [#5](https://github.com/tifandotme/dotfiles/pull/5) in [tifandotme/dotfiles](https://github.com/tifandotme/dotfiles)
 <!--END_SECTION:activity-->
 <br/><br/>
 <details>
