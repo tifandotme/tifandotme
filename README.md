@@ -1,45 +1,17 @@
-<!--<img width="1680" height="1050" alt="Screenshot 2025-12-26 at 17 05 26" src="https://github.com/user-attachments/assets/297d0d75-f727-473e-959d-5167817c5c70" />
+<!-- Written by update.py every day. Edit the text there, not here. -->
 
--->
+<p><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./images/years-dark.svg">
+  <img src="./images/years-light.svg" alt="Contributions per week, one row per year. 2026: 7,417, 2025: 2,165, 2024: 951, 2023: 1,558, 2022: 198" width="100%">
+</picture></p>
 
-<br/>
-<br/>
+Contributions per week since 2022.
 
-<p align="center">
-  <samp>
-    <strong><a href="https://tifan.me">visit my website</a></strong>
-  </samp>
-</p>
+All time, public repos: **60** stars · **55** pull requests, 42 merged · **78** issues<br>TypeScript 76% · Shell 8% · C 6% · JavaScript 4%
 
-<br/><br/>
+- [paste the dictation when claude answers it](https://github.com/tifandotme/dotfiles/commit/dc2dc761169551170e8de53189df04a409c29764), dotfiles, 29 Dec
+- [draw macbook layout from kanata config](https://github.com/tifandotme/keys/commit/e71481e6ee4cf74b05c2babe9daf96be447b3e91), keys, 27 Dec
+- [add privacy page and keep email out of client bundle](https://github.com/tifandotme/tifan.me/commit/81d595a11aeed2c2f337d5a4bfb8e0efac86dbcb), tifan.me, 26 Dec
+- [NO\_AUTH mode shows "This token is not a session and cannot be refreshed" toast](https://github.com/windmill-labs/windmill/issues/13444), windmill-labs/windmill, 25 Dec
 
-recent activity:
-
-<!--START_SECTION:activity-->
-1. 💪 Opened PR [#47](https://github.com/tifandotme/tifan.me/pull/47) in [tifandotme/tifan.me](https://github.com/tifandotme/tifan.me)
-2. 💪 Opened PR [#1](https://github.com/tifandotme/keys/pull/1) in [tifandotme/keys](https://github.com/tifandotme/keys)
-3. 💪 Opened PR [#8](https://github.com/tifandotme/dotfiles/pull/8) in [tifandotme/dotfiles](https://github.com/tifandotme/dotfiles)
-4. 🎉 Merged PR [#7](https://github.com/tifandotme/dotfiles/pull/7) in [tifandotme/dotfiles](https://github.com/tifandotme/dotfiles)
-5. 💪 Opened PR [#7](https://github.com/tifandotme/dotfiles/pull/7) in [tifandotme/dotfiles](https://github.com/tifandotme/dotfiles)
-<!--END_SECTION:activity-->
-<br/><br/>
-<details>
-  <summary>stats</summary>
-  <p align="center">
-  <picture>
-    <source
-      srcset="https://tifandotme-stats.vercel.app/api?username=tifandotme&show_icons=true&hide_rank=true&custom_title=Stats&hide=contribs&count_private=true&hide_border=true&theme=github_dark&disable_animations=true"
-      media="(prefers-color-scheme: dark)" />
-    <img alt="Stats"
-      src="https://tifandotme-stats.vercel.app/api?username=tifandotme&show_icons=true&hide_rank=true&custom_title=Stats&hide=contribs&count_private=true&hide_border=true&theme=github_light&disable_animations=true" />
-  </picture>
-
-  <picture>
-    <source
-      srcset="https://tifandotme-stats.vercel.app/api/top-langs/?username=tifandotme&hide=html%2Ccss&layout=compact&disable_animations=true&hide_border=true&theme=github_dark&size_weight=0.5&count_weight=0.5"
-      media="(prefers-color-scheme: dark)" />
-    <img alt="Most used languages"
-      src="https://tifandotme-stats.vercel.app/api/top-langs/?username=tifandotme&hide=html%2Ccss&layout=compact&disable_animations=true&hide_border=true&theme=github_light&size_weight=0.5&count_weight=0.5" />
-  </picture>
-  </p>
-</details>
+[tifan.me](https://tifan.me)

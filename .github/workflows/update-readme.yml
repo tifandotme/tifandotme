@@ -2,11 +2,13 @@ name: Update README
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "23 22 * * *" # 05:23 in Jakarta
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths: [update.py, test_update.py, .github/workflows/update-readme.yml]
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: update-readme
@@ -16,12 +18,24 @@ jobs:
   update:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: jamesgeorge007/github-activity-readme@4aefbfa1c222d70537dc6a02f0519266aab2b1ea # v0.5.0
+
+      - name: Test
+        run: python3 test_update.py
+
+      - name: Update README
+        run: python3 update.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          GH_USERNAME: tifandotme
-          MAX_LINES: 5
-          COMMIT_MSG: "docs(readme): update recent activity"
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md images
+          git diff --cached --quiet && exit 0
+          git commit -m "docs(readme): update stats and recent work"
+          git push
