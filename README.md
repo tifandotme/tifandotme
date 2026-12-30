@@ -1,6 +1,6 @@
 <!-- Written by update.py every day. Edit the text there, not here. -->
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="./images/contributions-dark.svg"><img src="./images/contributions-light.svg" alt="7,436 contributions in the last 12 months" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./images/contributions-dark.svg"><img src="./images/contributions-light.svg" alt="7,437 contributions in the last 12 months" width="100%"></picture></p>
 
 contributions in the last 12 months
 
@@ -14,5 +14,3 @@ Recently worked on:
 - **[dotfiles](https://github.com/tifandotme/dotfiles/commit/dc2dc761169551170e8de53189df04a409c29764)**, my Mac and Linux setup, updated 29 Dec
 - **[keys](https://github.com/tifandotme/keys/commit/e71481e6ee4cf74b05c2babe9daf96be447b3e91)**, Corne keymap and typing practice, updated 27 Dec
 - **[windmill-labs/windmill](https://github.com/windmill-labs/windmill/issues/13444)**, opened an issue, 25 Dec
-
-TypeScript 74% · Shell 6% · JavaScript 4% · Python 4%
