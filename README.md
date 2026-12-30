@@ -1,14 +1,14 @@
 <!-- Written by update.py every day. Edit the text there, not here. -->
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="./images/contributions-dark.svg"><img src="./images/contributions-light.svg" alt="7,434 contributions in the last 12 months" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./images/contributions-dark.svg"><img src="./images/contributions-light.svg" alt="7,435 contributions in the last 12 months" width="100%"></picture></p>
 
 contributions in the last 12 months
+
+TypeScript 75% · Shell 6% · JavaScript 4% · Python 4%
 
 All time, public repos:
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="./images/stars-dark.svg"><img src="./images/stars-light.svg" alt="60 stars" width="148"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./images/pull-requests-dark.svg"><img src="./images/pull-requests-light.svg" alt="55 pull requests" width="148"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./images/merged-dark.svg"><img src="./images/merged-light.svg" alt="42 merged" width="148"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./images/issues-dark.svg"><img src="./images/issues-light.svg" alt="78 issues opened" width="148"></picture></p>
-
-TypeScript 75% · Shell 6% · JavaScript 4% · Python 4%
 
 Recently worked on:
 
