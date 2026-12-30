@@ -70,8 +70,8 @@ query($user: String!) {
   issues: search(type: ISSUE, query: "author:USER is:issue is:public") { issueCount }
   elsewhere: search(type: ISSUE, first: 1, query: "author:USER -user:USER is:public sort:created-desc") {
     nodes {
-      ... on Issue { title url createdAt repository { nameWithOwner } }
-      ... on PullRequest { title url createdAt repository { nameWithOwner } }
+      ... on Issue { __typename url createdAt repository { nameWithOwner } }
+      ... on PullRequest { __typename url createdAt repository { nameWithOwner } }
     }
   }
 }
@@ -84,6 +84,7 @@ query($user: String!, $id: ID!) {
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, isArchived: false, privacy: PUBLIC) {
       nodes {
         name
+        description
         defaultBranchRef {
           target { ... on Commit { history(first: 100, author: {id: $id}) { nodes { messageHeadline url authoredDate } } } }
         }
@@ -168,29 +169,30 @@ def tile(name, count, label):
     )
 
 
-def clean(title):
-    """Drops 'fix(scope):', '[Bug]:' and a trailing '(#12)' or '(ABC-12)', then escapes Markdown."""
-    title = re.sub(r"^(\[\w+\]:?|(feat|fix|bug|feature)(\([^)]*\))?!?:)\s*", "", title, flags=re.I)
-    title = re.sub(r"\s*\((#|[A-Z]+-)\d+\)$", "", title)
-    return re.sub(r"([\\`*_\[\]<>])", r"\\\1", title)
+def about(description):
+    """Fits a repo description into the middle of a line, with Markdown escaped."""
+    text = re.sub(r"^(My|An?|The)\b", lambda word: word[0].lower(), (description or "").strip().rstrip("."))
+    return re.sub(r"([\\`*_\[\]<>])", r"\\\1", text)
 
 
 def recent(repos, elsewhere):
     """Newest feature or fix per own repo, plus the newest thing opened in someone else's."""
-    items = [(node["createdAt"], node["title"], node["url"], node["repository"]["nameWithOwner"]) for node in elsewhere]
+    opened = {"Issue": "opened an issue", "PullRequest": "opened a PR"}
+    items = [(node["createdAt"], node["url"], node["repository"]["nameWithOwner"], f", {opened[node['__typename']]},") for node in elsewhere]
     for repo in repos:
         if repo["name"] in NEVER_SHOW or not repo["defaultBranchRef"]:
             continue
+        description = about(repo["description"])
         commits = [
-            (commit["authoredDate"], commit["messageHeadline"], commit["url"], repo["name"])
+            (commit["authoredDate"], commit["url"], repo["name"], f"{description and ', '}{description}, updated")
             for commit in repo["defaultBranchRef"]["target"]["history"]["nodes"]
             if re.match(r"(feat|fix)(\((?!deps)[^)]*\))?!?:", commit["messageHeadline"])
         ]
         items += [max(commits)] if commits else []
     lines = []
-    for date, title, url, repo in sorted(items, reverse=True)[:RECENT_LINES]:
+    for date, url, repo, what in sorted(items, reverse=True)[:RECENT_LINES]:
         day = datetime.date.fromisoformat(date[:10])
-        lines.append(f"- [{clean(title)}]({url}), {repo}, {day.day} {day:%b}")
+        lines.append(f"- **[{repo}]({url})**{what} {day.day} {day:%b}")
     return "\n".join(lines)
 
 
