@@ -234,9 +234,9 @@ All time, public repos:
 
 {languages}
 
-{recent(active, data["elsewhere"]["nodes"])}
+Recently worked on:
 
-[tifan.me](https://tifan.me)
+{recent(active, data["elsewhere"]["nodes"])}
 """
     (ROOT / "README.md").write_text(readme)
 
