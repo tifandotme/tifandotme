@@ -8,14 +8,6 @@ def repo(name, *commits):
     return {"name": name, "defaultBranchRef": {"target": {"history": {"nodes": nodes}}}}
 
 
-def page(total):
-    return (
-        f"<h2>{total} contributions in 2026</h2>"
-        '<td data-date="2026-01-07" id="a"></td><td data-date="2026-01-08" id="b"></td>'
-        '<tool-tip for="a">No contributions on January 7th.</tool-tip><tool-tip for="b">3 contributions on January 8th.</tool-tip>'
-    )
-
-
 class UpdateTest(unittest.TestCase):
     def test_recent_picks_one_real_change_per_repo(self):
         repos = [
@@ -26,11 +18,10 @@ class UpdateTest(unittest.TestCase):
         elsewhere = [{"createdAt": "2026-12-25T00:00:00Z", "title": "[Bug]: broken", "url": "u", "repository": {"nameWithOwner": "a/b"}}]
         self.assertEqual(update.recent(repos, elsewhere), "- [newer \\[x\\]](u28), one, 28 Dec\n- [broken](u), a/b, 25 Dec")
 
-    def test_parse_year_stops_when_the_page_does_not_add_up(self):
-        days = update.parse_year(page(3), 2026)
-        self.assertEqual(update.weeks(days)[:3], [0, 3, 0])
+    def test_parse_total_stops_when_the_page_changes(self):
+        self.assertEqual(update.parse_total("<h2>\n 7,418\n contributions\n in the last year</h2>"), 7418)
         with self.assertRaises(RuntimeError):
-            update.parse_year(page(4), 2026)
+            update.parse_total("<h2>Contribution graph</h2>")
 
 
 if __name__ == "__main__":
