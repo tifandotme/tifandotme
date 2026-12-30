@@ -61,7 +61,6 @@ query($user: String!) {
       nodes {
         name
         stargazerCount
-        languages(first: 100) { edges { size node { name } } }
       }
     }
   }
@@ -76,6 +75,18 @@ query($user: String!) {
   }
 }
 """.replace("USER", USER)
+
+# Has no repo names, because private repos are read here and this job's logs are public.
+LANGUAGES = """
+query($user: String!, $after: String) {
+  user(login: $user) {
+    repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false) {
+      pageInfo { hasNextPage endCursor }
+      nodes { languages(first: 100) { edges { size node { name } } } }
+    }
+  }
+}
+"""
 
 # shortcut: a feature or fix older than your last 100 commits in a repo is missed, page the history then
 COMMITS = """
@@ -95,17 +106,17 @@ query($user: String!, $id: ID!) {
 """
 
 
-def fetch(url, body=None):
+def fetch(url, body=None, token=None):
     headers = {"User-Agent": USER}
     if body:
-        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+        headers["Authorization"] = f"Bearer {token or os.environ['GITHUB_TOKEN']}"
         body = json.dumps(body).encode()
     with urllib.request.urlopen(urllib.request.Request(url, body, headers), timeout=30) as response:
         return response.read().decode()
 
 
-def graphql(query, **variables):
-    result = json.loads(fetch("https://api.github.com/graphql", {"query": query, "variables": variables}))
+def graphql(query, token=None, **variables):
+    result = json.loads(fetch("https://api.github.com/graphql", {"query": query, "variables": variables}, token))
     if "errors" in result:
         raise RuntimeError(result["errors"])
     return result["data"]
@@ -196,6 +207,22 @@ def recent(repos, elsewhere):
     return "\n".join(lines)
 
 
+def language_sizes():
+    """Bytes per language in own repos. Without LANGUAGES_TOKEN, only public repos are visible."""
+    sizes, after = {}, None
+    while True:
+        page = graphql(LANGUAGES, os.environ.get("LANGUAGES_TOKEN"), user=USER, after=after)["user"]["repositories"]
+        for repo in page["nodes"]:
+            for edge in repo["languages"]["edges"]:
+                name = edge["node"]["name"]
+                # File size says little about how much of these was written by hand
+                if name not in ("HTML", "CSS", "Jupyter Notebook"):
+                    sizes[name] = sizes.get(name, 0) + edge["size"]
+        if not page["pageInfo"]["hasNextPage"]:
+            return sizes
+        after = page["pageInfo"]["endCursor"]
+
+
 def main():
     total = parse_total(fetch(f"https://github.com/users/{USER}/contributions"))
     data = graphql(QUERY, user=USER)
@@ -205,11 +232,7 @@ def main():
 
     repos = data["user"]["repositories"]["nodes"]
     stars = sum(repo["stargazerCount"] for repo in repos)
-    sizes = {}
-    for repo in repos:
-        for edge in repo["languages"]["edges"]:
-            if edge["node"]["name"] not in ("HTML", "CSS"):
-                sizes[edge["node"]["name"]] = sizes.get(edge["node"]["name"], 0) + edge["size"]
+    sizes = language_sizes()
     top = sorted(sizes, key=sizes.get, reverse=True)[:4]
     languages = " · ".join(f"{name} {100 * sizes[name] / sum(sizes.values()):.0f}%" for name in top)
 
