@@ -251,8 +251,6 @@ def main():
 
 contributions in the last 12 months
 
-{languages}
-
 All time, public repos:
 
 <p>{tiles}</p>
@@ -260,6 +258,8 @@ All time, public repos:
 Recently worked on:
 
 {recent(active, data["elsewhere"]["nodes"])}
+
+{languages}
 """
     (ROOT / "README.md").write_text(readme)
 
