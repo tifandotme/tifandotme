@@ -2,7 +2,7 @@
 
 <p><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/years-dark.svg">
-  <img src="./images/years-light.svg" alt="Contributions per week, one row per year. 2026: 7,417, 2025: 2,165, 2024: 951, 2023: 1,558, 2022: 198" width="100%">
+  <img src="./images/years-light.svg" alt="Contributions per week, one row per year. 2026: 7,418, 2025: 2,165, 2024: 951, 2023: 1,558, 2022: 198" width="100%">
 </picture></p>
 
 Contributions per week since 2022.
