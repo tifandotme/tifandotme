@@ -1,6 +1,6 @@
 <!-- Written by update.py every day. Edit the text there, not here. -->
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="./images/contributions-dark.svg"><img src="./images/contributions-light.svg" alt="7,422 contributions in the last 12 months" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./images/contributions-dark.svg"><img src="./images/contributions-light.svg" alt="7,423 contributions in the last 12 months" width="100%"></picture></p>
 
 contributions in the last 12 months
 
