@@ -251,11 +251,11 @@ def main():
 
 contributions in the last 12 months
 
+{languages}
+
 All time, public repos:
 
 <p>{tiles}</p>
-
-{languages}
 
 Recently worked on:
 
