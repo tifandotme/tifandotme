@@ -232,7 +232,7 @@ All time, public repos:
 
 <p>{tiles}</p>
 
-Code in my public repos: {languages}
+{languages}
 
 Recently worked on:
 
