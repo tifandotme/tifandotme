@@ -77,9 +77,9 @@ query($user: String!) {
       }
     }
   }
-  prs: search(type: ISSUE, query: "author:USER is:pr is:public") { issueCount }
-  merged: search(type: ISSUE, query: "author:USER is:pr is:merged is:public") { issueCount }
-  issues: search(type: ISSUE, query: "author:USER is:issue is:public") { issueCount }
+  prs: search(type: ISSUE, query: "author:USER is:pr is:public -user:USER") { issueCount }
+  merged: search(type: ISSUE, query: "author:USER is:pr is:merged is:public -user:USER") { issueCount }
+  issues: search(type: ISSUE, query: "author:USER is:issue is:public -user:USER") { issueCount }
 }
 """.replace("USER", USER)
 
@@ -161,7 +161,7 @@ def card(total, weeks, stats, phone):
         else:
             body = thread(weeks, 620, 120, 286, 2.6, 2, ink, soft) + f'<path d="M656.5 0V316" stroke="{line}"/>'
             left, top, size, columns = 688, 16, 38, 1
-        body += text("All time, public repos", left, top, 15, soft)
+        body += text("All time, open source", left, top, 15, soft)
         first = top + (42 if phone else 48)
         for i, (count, label) in enumerate(stats):
             x, y = left + i % columns * 166, first + i // columns * 76
@@ -200,12 +200,12 @@ def main():
         raise RuntimeError("More than 100 public repos: page the query, or the totals are too low")
 
     stats = [
-        (sum(repo["stargazerCount"] for repo in data["user"]["repositories"]["nodes"]), "stars"),
+        (sum(repo["stargazerCount"] for repo in data["user"]["repositories"]["nodes"]), "stars on my repos"),
         (data["prs"]["issueCount"], "pull requests"),
-        (data["merged"]["issueCount"], "merged"),
+        (data["merged"]["issueCount"], "merged by maintainers"),
         (data["issues"]["issueCount"], "issues opened"),
     ]
-    title = f"{total:,} contributions in the last 12 months. All time, public repos: " + ", ".join(f"{count:,} {label}" for count, label in stats)
+    title = f"{total:,} contributions in the last 12 months. All time, open source: " + ", ".join(f"{count:,} {label}" for count, label in stats)
     image = picture(
         title,
         [
