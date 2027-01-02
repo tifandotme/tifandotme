@@ -66,7 +66,7 @@ BODY = {
     "y": (514, "M132 -180 223 25V-10L10 486H98L272 60H245L421 486H506L217 -180Z"),
 }
 
-# isFork, isArchived and privacy are filtered here, so a repo that goes private drops out.
+# isFork and privacy are filtered here, so a repo that goes private drops out.
 QUERY = """
 query($user: String!) {
   user(login: $user) {
