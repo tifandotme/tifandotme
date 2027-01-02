@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Writes README.md and images/ from public GitHub data. Standard library only.
 
-Run it with: GITHUB_TOKEN=$(gh auth token) python3 update.py
+Run it with: python3 update.py
 """
 
 import datetime
-import json
-import os
 import pathlib
 import re
 import urllib.request
@@ -14,8 +12,8 @@ import urllib.request
 USER = "tifandotme"
 
 ROOT = pathlib.Path(__file__).parent
-# Text, soft text and hairline colours, from tifan.me
-COLORS = {"light": ("#171717", "#5c5c5c", "#d4d4d4"), "dark": ("#eeeeee", "#b5b5b5", "#313131")}
+# Text and soft text colours, from tifan.me
+COLORS = {"light": ("#171717", "#5c5c5c"), "dark": ("#eeeeee", "#b5b5b5")}
 # Outlines (width, path) at 1000 units per em, because GitHub blocks fonts in images.
 # HEAD is Instrument Sans SemiBold, BODY is Nunito Sans. BODY holds only the letters the images use.
 HEAD = {
@@ -34,8 +32,17 @@ HEAD = {
 BODY = {
     " ": (257, ""),
     ",": (228, "M105 -114 67 -85Q85 -66 94.5 -49.5Q104 -33 107.5 -16.5Q111 0 111 17L129 0H63V102H165V30Q165 3 159.5 -21.5Q154 -46 141.0 -69.0Q128 -92 105 -114Z"),
+    "0": (600, "M300 -9Q220 -9 164.5 32.5Q109 74 81.0 155.0Q53 236 53 353Q53 471 81.0 551.5Q109 632 164.5 673.0Q220 714 300 714Q381 714 436.0 673.0Q491 632 519.0 552.0Q547 472 547 354Q547 236 519.0 155.0Q491 74 436.0 32.5Q381 -9 300 -9ZM300 62Q384 62 424.5 133.0Q465 204 465 354Q465 504 424.5 573.5Q384 643 300 643Q217 643 176.0 573.0Q135 503 135 354Q135 204 176.0 133.0Q217 62 300 62Z"),
     "1": (600, "M124 0V70H285V634H328L158 526L123 587L308 705H367V70H518V0Z"),
     "2": (600, "M90 0V62L331 322Q365 359 386.0 391.5Q407 424 417.0 455.0Q427 486 427 518Q427 578 390.5 609.5Q354 641 284 641Q230 641 183.5 621.5Q137 602 95 561L64 625Q103 665 163.5 689.5Q224 714 291 714Q362 714 411.0 692.0Q460 670 485.0 627.5Q510 585 510 524Q510 492 502.5 461.5Q495 431 479.5 400.5Q464 370 440.5 338.0Q417 306 384 272L172 47V70H539V0Z"),
+    "3": (600, "M292 -9Q245 -9 201.5 1.0Q158 11 120.0 29.5Q82 48 53 75L83 140Q132 100 182.0 82.0Q232 64 290 64Q341 64 376.0 79.0Q411 94 429.0 123.5Q447 153 447 196Q447 258 406.0 290.0Q365 322 287 322H183V393H280Q326 393 358.5 409.0Q391 425 409.0 454.5Q427 484 427 526Q427 582 391.0 611.5Q355 641 287 641Q231 641 184.0 621.5Q137 602 95 561L65 625Q105 667 165.5 690.5Q226 714 292 714Q360 714 408.5 692.5Q457 671 483.0 630.5Q509 590 509 533Q509 468 473.0 421.5Q437 375 375 358V369Q424 361 458.5 337.0Q493 313 511.0 275.5Q529 238 529 190Q529 129 500.5 84.5Q472 40 419.0 15.5Q366 -9 292 -9Z"),
+    "4": (600, "M377 0V151H52V213L391 705H460V221H565V151H460V0ZM377 221V606H401L122 199V221Z"),
+    "5": (600, "M315 -9Q270 -9 227.0 1.0Q184 11 146.5 30.0Q109 49 80 75L111 140Q159 101 208.5 82.5Q258 64 314 64Q388 64 429.5 105.0Q471 146 471 213Q471 282 431.0 326.0Q391 370 321 370Q270 370 231.5 349.5Q193 329 162 286H102V705H511V635H183V354H161Q187 396 233.0 418.5Q279 441 336 441Q403 441 451.5 413.0Q500 385 526.5 334.5Q553 284 553 217Q553 151 524.0 100.0Q495 49 442.0 20.0Q389 -9 315 -9Z"),
+    "6": (600, "M324 -9Q241 -9 182.5 31.5Q124 72 94.0 149.0Q64 226 64 335Q64 457 97.5 541.5Q131 626 195.0 670.0Q259 714 349 714Q385 714 422.0 703.5Q459 693 491.5 674.0Q524 655 547 629L517 565Q480 604 436.5 622.5Q393 641 347 641Q298 641 260.5 623.0Q223 605 196.5 568.5Q170 532 157.0 477.5Q144 423 144 351V258H135Q141 315 168.5 356.5Q196 398 239.0 420.0Q282 442 336 442Q398 442 446.0 414.0Q494 386 521.0 335.5Q548 285 548 220Q548 154 520.0 102.0Q492 50 441.0 20.5Q390 -9 324 -9ZM319 61Q363 61 397.0 80.5Q431 100 450.0 135.5Q469 171 469 217Q469 263 450.0 298.0Q431 333 397.0 353.0Q363 373 319 373Q275 373 241.0 353.0Q207 333 188.0 298.0Q169 263 169 217Q169 171 188.0 135.5Q207 100 241.0 80.5Q275 61 319 61Z"),
+    "7": (600, "M112 0 458 670V634H67V705H533V643L203 0Z"),
+    "8": (600, "M300 -9Q181 -9 115.0 42.5Q49 94 49 187Q49 236 69.0 274.5Q89 313 125.0 337.0Q161 361 208 367V352Q165 362 133.0 386.5Q101 411 83.5 447.0Q66 483 66 526Q66 615 129.5 664.5Q193 714 300 714Q408 714 471.5 664.5Q535 615 535 526Q535 483 517.5 446.5Q500 410 468.0 386.0Q436 362 393 353V367Q440 361 475.5 336.5Q511 312 531.0 274.0Q551 236 551 187Q551 94 485.0 42.5Q419 -9 300 -9ZM300 59Q385 59 428.5 92.0Q472 125 472 192Q472 258 428.5 290.5Q385 323 300 323Q216 323 172.0 290.5Q128 258 128 192Q128 125 172.0 92.0Q216 59 300 59ZM300 391Q373 391 414.5 425.0Q456 459 456 519Q456 579 414.5 612.5Q373 646 300 646Q227 646 186.0 612.5Q145 579 145 519Q145 459 186.0 425.0Q227 391 300 391Z"),
+    "9": (600, "M252 -9Q216 -9 179.0 1.5Q142 12 109.5 31.0Q77 50 53 76L84 141Q120 102 164.0 83.0Q208 64 253 64Q302 64 340.0 82.0Q378 100 404.0 136.5Q430 173 443.5 227.5Q457 282 457 354V447H465Q459 391 431.5 349.0Q404 307 361.5 285.0Q319 263 264 263Q202 263 154.5 291.0Q107 319 79.5 370.0Q52 421 52 485Q52 552 80.5 603.5Q109 655 159.5 684.5Q210 714 276 714Q359 714 417.5 673.5Q476 633 506.0 556.0Q536 479 536 370Q536 249 502.5 164.0Q469 79 405.5 35.0Q342 -9 252 -9ZM281 332Q326 332 360.0 352.0Q394 372 413.0 407.0Q432 442 432 488Q432 535 413.0 570.0Q394 605 360.0 625.0Q326 645 281 645Q237 645 203.5 625.0Q170 605 150.5 570.0Q131 535 131 488Q131 442 150.5 407.0Q170 372 203.5 352.0Q237 332 281 332Z"),
+    ":": (228, "M63 384V486H165V384ZM63 0V102H165V0Z"),
     "A": (729, "M19 0 330 705H400L711 0H626L539 201L579 180H149L190 201L104 0ZM364 609 203 230 179 249H549L527 230L366 609Z"),
     "D": (742, "M87 0V705H325Q440 705 519.5 664.5Q599 624 640.5 545.5Q682 467 682 353Q682 239 640.5 160.0Q599 81 519.5 40.5Q440 0 325 0ZM169 70H319Q458 70 526.5 141.0Q595 212 595 353Q595 494 526.0 564.5Q457 635 319 635H169Z"),
     "F": (548, "M87 0V705H523V636H169V390H503V321H169V0Z"),
@@ -47,56 +54,28 @@ BODY = {
     "a": (530, "M229 -9Q179 -9 139.5 10.5Q100 30 77.0 64.0Q54 98 54 140Q54 194 81.5 225.0Q109 256 172.5 269.0Q236 282 346 282H391V229H347Q286 229 245.0 225.0Q204 221 180.0 211.0Q156 201 146.0 185.0Q136 169 136 145Q136 104 164.5 78.0Q193 52 242 52Q282 52 312.5 71.0Q343 90 360.5 123.0Q378 156 378 199V313Q378 375 353.0 402.5Q328 430 271 430Q227 430 186.0 417.5Q145 405 102 377L74 436Q100 454 133.0 467.5Q166 481 202.0 488.0Q238 495 271 495Q334 495 375.0 474.5Q416 454 436.0 412.5Q456 371 456 306V0H380V113H389Q381 75 358.5 48.0Q336 21 303.0 6.0Q270 -9 229 -9Z"),
     "b": (583, "M322 -9Q256 -9 208.5 25.0Q161 59 145 116H155V0H76V705H157V373H145Q162 429 209.0 462.0Q256 495 322 495Q388 495 436.0 464.5Q484 434 510.5 377.5Q537 321 537 243Q537 166 510.5 109.5Q484 53 435.5 22.0Q387 -9 322 -9ZM305 56Q374 56 414.5 104.5Q455 153 455 243Q455 334 414.5 382.0Q374 430 305 430Q237 430 196.0 382.0Q155 334 155 243Q155 153 196.0 104.5Q237 56 305 56Z"),
     "c": (463, "M282 -9Q209 -9 156.0 23.0Q103 55 74.5 112.5Q46 170 46 246Q46 323 74.5 379.0Q103 435 156.0 465.0Q209 495 282 495Q327 495 371.0 479.0Q415 463 444 434L416 375Q387 403 352.5 416.0Q318 429 287 429Q211 429 170.0 381.5Q129 334 129 245Q129 158 170.0 107.5Q211 57 287 57Q318 57 352.5 70.0Q387 83 416 112L444 53Q415 24 370.5 7.5Q326 -9 282 -9Z"),
-    "d": (583, "M261 -9Q196 -9 147.5 22.0Q99 53 72.5 109.5Q46 166 46 243Q46 321 72.5 377.5Q99 434 147.5 464.5Q196 495 261 495Q327 495 374.0 462.0Q421 429 437 373H426V705H507V0H428V116H438Q422 59 374.5 25.0Q327 -9 261 -9ZM278 56Q347 56 387.5 104.5Q428 153 428 243Q428 334 387.5 382.0Q347 430 278 430Q210 430 169.0 382.0Q128 334 128 243Q128 153 169.0 104.5Q210 56 278 56Z"),
     "e": (532, "M295 -9Q218 -9 162.5 21.5Q107 52 76.5 108.0Q46 164 46 242Q46 318 76.0 374.5Q106 431 158.5 463.0Q211 495 280 495Q346 495 393.0 466.0Q440 437 465.5 384.0Q491 331 491 257V226H108V279H437L421 266Q421 346 385.5 390.5Q350 435 282 435Q231 435 195.5 411.5Q160 388 142.0 346.5Q124 305 124 250V244Q124 183 143.5 141.0Q163 99 202.0 77.5Q241 56 295 56Q338 56 378.5 69.5Q419 83 455 114L483 57Q450 27 399.0 9.0Q348 -9 295 -9Z"),
     "g": (586, "M291 -189Q228 -189 172.5 -172.5Q117 -156 74 -123L101 -64Q131 -85 160.5 -98.5Q190 -112 221.5 -118.0Q253 -124 287 -124Q358 -124 394.5 -86.0Q431 -48 431 24V137H441Q426 79 377.5 45.0Q329 11 264 11Q197 11 148.0 41.5Q99 72 72.5 127.0Q46 182 46 254Q46 326 72.5 380.5Q99 435 148.0 465.0Q197 495 264 495Q330 495 378.0 461.5Q426 428 440 371H431V486H510V35Q510 -39 485.5 -89.0Q461 -139 412.0 -164.0Q363 -189 291 -189ZM279 77Q349 77 390.0 125.0Q431 173 431 254Q431 335 390.0 382.5Q349 430 279 430Q210 430 169.0 382.5Q128 335 128 254Q128 173 169.0 125.0Q210 77 279 77Z"),
     "h": (568, "M76 0V705H157V378H144Q165 436 212.5 465.5Q260 495 322 495Q380 495 418.5 474.0Q457 453 476.0 410.5Q495 368 495 303V0H414V298Q414 343 402.5 372.0Q391 401 366.5 415.0Q342 429 303 429Q259 429 226.0 410.0Q193 391 175.0 357.0Q157 323 157 277V0Z"),
     "i": (232, "M66 607V698H166V607ZM76 0V486H157V0Z"),
+    "k": (500, "M76 0V705H157V270H159L384 486H487L220 230V274L508 0H405L159 228H157V0Z"),
     "l": (296, "M225 -9Q151 -9 113.5 35.0Q76 79 76 161V705H157V167Q157 132 166.5 108.0Q176 84 195.0 72.0Q214 60 242 60Q254 60 265.5 61.5Q277 63 287 66L285 -2Q269 -5 254.5 -7.0Q240 -9 225 -9Z"),
     "m": (856, "M78 0V486H157V378H146Q158 415 181.5 441.5Q205 468 237.5 481.5Q270 495 309 495Q371 495 409.5 465.5Q448 436 461 374H446Q464 430 510.5 462.5Q557 495 619 495Q674 495 709.5 474.0Q745 453 763.0 410.5Q781 368 781 303V0H700V299Q700 366 677.0 397.5Q654 429 599 429Q560 429 530.5 410.0Q501 391 485.5 356.5Q470 322 470 275V0H389V299Q389 366 365.5 397.5Q342 429 288 429Q248 429 219.0 410.0Q190 391 174.5 356.5Q159 322 159 275V0Z"),
     "n": (568, "M76 0V486H155V378H144Q165 436 212.5 465.5Q260 495 322 495Q380 495 418.5 474.0Q457 453 476.0 410.5Q495 368 495 303V0H414V298Q414 343 402.5 372.0Q391 401 366.5 415.0Q342 429 303 429Q259 429 226.0 410.0Q193 391 175.0 357.0Q157 323 157 277V0Z"),
     "o": (556, "M278 -9Q207 -9 155.0 22.0Q103 53 74.5 109.5Q46 166 46 243Q46 320 74.5 376.5Q103 433 155.0 464.0Q207 495 278 495Q349 495 401.0 464.0Q453 433 481.5 376.5Q510 320 510 243Q510 166 481.5 109.5Q453 53 401.0 22.0Q349 -9 278 -9ZM278 56Q347 56 387.5 104.5Q428 153 428 244Q428 334 387.5 382.0Q347 430 278 430Q210 430 169.0 382.0Q128 334 128 244Q128 153 169.0 104.5Q210 56 278 56Z"),
     "p": (583, "M76 -180V486H155V371H145Q161 428 208.5 461.5Q256 495 322 495Q387 495 435.5 464.5Q484 434 510.5 377.5Q537 321 537 243Q537 166 510.5 109.5Q484 53 436.0 22.0Q388 -9 322 -9Q256 -9 209.0 24.5Q162 58 145 114H157V-180ZM305 56Q374 56 414.5 104.5Q455 153 455 243Q455 334 414.5 382.0Q374 430 305 430Q237 430 196.0 382.0Q155 334 155 243Q155 153 196.0 104.5Q237 56 305 56Z"),
-    "q": (583, "M426 -180V114H437Q421 58 374.0 24.5Q327 -9 261 -9Q196 -9 147.5 22.0Q99 53 72.5 109.5Q46 166 46 243Q46 321 72.5 377.5Q99 434 147.5 464.5Q196 495 261 495Q327 495 374.5 461.5Q422 428 438 371H428V486H507V-180ZM278 56Q347 56 387.5 104.5Q428 153 428 243Q428 334 387.5 382.0Q347 430 278 430Q210 430 169.0 382.0Q128 334 128 243Q128 153 169.0 104.5Q210 56 278 56Z"),
     "r": (358, "M76 0V486H155V371H145Q162 430 204.0 460.5Q246 491 315 496L344 499L350 429L299 423Q231 417 194.5 379.5Q158 342 158 277V0Z"),
     "s": (481, "M240 -9Q202 -9 166.5 -1.5Q131 6 100.5 19.5Q70 33 48 52L74 109Q98 90 126.0 77.5Q154 65 183.0 59.0Q212 53 242 53Q299 53 328.0 74.0Q357 95 357 131Q357 159 338.0 175.5Q319 192 278 201L187 221Q124 234 93.5 266.0Q63 298 63 349Q63 394 86.5 426.5Q110 459 153.0 477.0Q196 495 253 495Q287 495 318.0 488.0Q349 481 376.5 467.5Q404 454 424 434L397 377Q378 395 354.0 407.5Q330 420 304.5 426.5Q279 433 253 433Q197 433 168.0 411.0Q139 389 139 353Q139 325 157.0 307.0Q175 289 213 281L304 262Q369 248 401.5 217.5Q434 187 434 135Q434 91 410.0 58.5Q386 26 342.5 8.5Q299 -9 240 -9Z"),
     "t": (350, "M271 -9Q185 -9 142.0 37.0Q99 83 99 168V423H4V486H99V635H180V486H334V423H180V176Q180 119 204.0 89.5Q228 60 282 60Q298 60 314.0 64.0Q330 68 343 72L357 10Q344 3 319.0 -3.0Q294 -9 271 -9Z"),
     "u": (561, "M248 -9Q189 -9 150.5 12.5Q112 34 92.5 77.0Q73 120 73 184V486H154V185Q154 142 165.5 113.5Q177 85 201.5 71.5Q226 58 264 58Q306 58 337.0 77.0Q368 96 386.0 130.0Q404 164 404 210V486H485V0H406V112H419Q399 53 353.5 22.0Q308 -9 248 -9Z"),
     "v": (515, "M219 0 10 486H98L272 60H245L422 486H505L295 0Z"),
+    "w": (841, "M205 0 24 486H109L258 60H234L388 486H457L608 60H585L736 486H817L635 0H558L399 437H442L283 0Z"),
     "y": (514, "M132 -180 223 25V-10L10 486H98L272 60H245L421 486H506L217 -180Z"),
 }
 
-# isFork and privacy are filtered here, so a repo that goes private drops out.
-QUERY = """
-query($user: String!) {
-  user(login: $user) {
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-      pageInfo { hasNextPage }
-      nodes {
-        stargazerCount
-      }
-    }
-  }
-  prs: search(type: ISSUE, query: "author:USER is:pr is:public -user:USER") { issueCount }
-  merged: search(type: ISSUE, query: "author:USER is:pr is:merged is:public -user:USER") { issueCount }
-  issues: search(type: ISSUE, query: "author:USER is:issue is:public -user:USER") { issueCount }
-}
-""".replace("USER", USER)
-
-def fetch(url, body=None):
-    headers = {"User-Agent": USER}
-    if body:
-        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
-        body = json.dumps(body).encode()
-    with urllib.request.urlopen(urllib.request.Request(url, body, headers), timeout=30) as response:
+def fetch(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": USER}), timeout=30) as response:
         return response.read().decode()
-
-
-def graphql(query, **variables):
-    result = json.loads(fetch("https://api.github.com/graphql", {"query": query, "variables": variables}))
-    if "errors" in result:
-        raise RuntimeError(result["errors"])
-    return result["data"]
 
 
 def parse_total(html):
@@ -130,9 +109,15 @@ def text(value, x, y, size, fill, font=BODY, track=0):
     return f'<g fill="{fill}">{"".join(paths)}</g>'
 
 
+def measure(value, size):
+    return sum(BODY[char][0] for char in value) * size / 1000
+
+
 def thread(weeks, width, top, bottom, stroke, month_step, ink, soft):
-    """The year as one line that draws itself once, with a few month names under it."""
-    peak = max(count for _, count in weeks) or 1
+    """The year as one line that draws itself once, with its average, busiest week and a few month names."""
+    counts = [count for _, count in weeks]
+    busiest, average = max(counts), sum(counts) / len(counts)
+    peak = busiest or 1
     step = (width - 8) / (len(weeks) - 1)
     points = [(4 + i * step, bottom - count / peak * (bottom - top)) for i, (_, count) in enumerate(weeks)]
     # Flat at every point, so the curve never dips below zero or rises above a peak.
@@ -141,32 +126,35 @@ def thread(weeks, width, top, bottom, stroke, month_step, ink, soft):
     )
     starts = [(x, day) for (x, _), (days, _) in zip(points, weeks) for day in days if day.day == 1]
     months = "".join(text(f"{day:%b}", x, bottom + 24, 13, soft) for x, day in starts[::month_step] if x < width - 30)
+    level = bottom - average / peak * (bottom - top)
+    # The average's label goes over the quietest stretch, so the line does not run through it.
+    span = int(130 / step) + 1
+    quiet = min(range(len(counts) - span), key=lambda i: max(counts[i : i + span]))
+    x, y = points[counts.index(busiest)]
+    label = f"busiest week: {busiest:,}"
+    notes = (
+        f'<path d="M0 {level:.1f}H{width}" stroke="{soft}" stroke-dasharray="3 5" opacity=".6"/>'
+        + text(f"weekly average {average:,.0f}", points[quiet][0], level - 8, 13, soft)
+        + f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{ink}"/>'
+        + text(label, min(max(x - measure(label, 13) / 2, 0), width - measure(label, 13)), y - 10, 13, soft)
+    )
     return (
         "<style>.t{stroke-dasharray:1 1;animation:d 2.4s cubic-bezier(.45,0,.2,1) both}@keyframes d{from{stroke-dashoffset:1}}"
         "@media (prefers-reduced-motion:reduce){.t{animation:none}}</style>"
         f'<path class="t" pathLength="1" d="{path}" fill="none" stroke="{ink}" stroke-width="{stroke}" '
-        f'stroke-linecap="round" stroke-linejoin="round"/>{months}'
+        f'stroke-linecap="round" stroke-linejoin="round"/>{notes}{months}'
     )
 
 
-def card(total, weeks, stats, phone):
-    """Draws the total and the year's line, with the all-time numbers beside it, or below it on a phone."""
+def card(total, weeks, phone):
+    """Draws the total above the year's line."""
 
-    def draw(ink, soft, line):
+    def draw(ink, soft):
         big = 56 if phone else 72
         head = text(f"{total:,}", 0, big * 0.74 + 2, big, ink, HEAD, -0.03) + text("contributions in the last 12 months", 0, big + 18, 15, soft)
         if phone:
-            body = thread(weeks, 324, 104, 180, 2, 3, ink, soft) + f'<path d="M0 226.5H324" stroke="{line}"/>'
-            left, top, size, columns = 0, 256, 36, 2
-        else:
-            body = thread(weeks, 620, 120, 286, 2.6, 2, ink, soft) + f'<path d="M656.5 0V316" stroke="{line}"/>'
-            left, top, size, columns = 688, 16, 38, 1
-        body += text("All time, open source", left, top, 15, soft)
-        first = top + (42 if phone else 48)
-        for i, (count, label) in enumerate(stats):
-            x, y = left + i % columns * 166, first + i // columns * 76
-            body += text(f"{count:,}", x, y, size, ink, HEAD, -0.02) + text(label, x, y + 24, 15, soft)
-        return head + body
+            return head + thread(weeks, 324, 104, 180, 2, 3, ink, soft)
+        return head + thread(weeks, 846, 124, 286, 2.6, 2, ink, soft)
 
     return draw
 
@@ -195,22 +183,13 @@ def main():
     page = fetch(f"https://github.com/users/{USER}/contributions")
     total = parse_total(page)
     weeks = weekly(page, total)
-    data = graphql(QUERY, user=USER)
-    if data["user"]["repositories"]["pageInfo"]["hasNextPage"]:
-        raise RuntimeError("More than 100 public repos: page the query, or the totals are too low")
-
-    stats = [
-        (sum(repo["stargazerCount"] for repo in data["user"]["repositories"]["nodes"]), "stars on my repos"),
-        (data["prs"]["issueCount"], "pull requests"),
-        (data["merged"]["issueCount"], "merged by maintainers"),
-        (data["issues"]["issueCount"], "issues opened"),
-    ]
-    title = f"{total:,} contributions in the last 12 months. All time, open source: " + ", ".join(f"{count:,} {label}" for count, label in stats)
+    counts = [count for _, count in weeks]
+    title = f"{total:,} contributions in the last 12 months. Weekly average {sum(counts) / len(counts):,.0f}, busiest week {max(counts):,}"
     image = picture(
         title,
         [
-            ("contributions", 846, 320, card(total, weeks, stats, phone=False)),
-            ("contributions-phone", 324, 402, card(total, weeks, stats, phone=True)),
+            ("contributions", 846, 320, card(total, weeks, phone=False)),
+            ("contributions-phone", 324, 212, card(total, weeks, phone=True)),
         ],
     )
     readme = f"""\
