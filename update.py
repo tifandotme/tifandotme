@@ -214,7 +214,7 @@ def main():
         ],
     )
     readme = f"""\
-<!-- Written by update.py every day. Edit the text there, not here. -->
+<!-- Written by update.py every hour. Edit the text there, not here. -->
 
 <p>{image}</p>
 """

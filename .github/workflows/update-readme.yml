@@ -2,7 +2,7 @@ name: Update README
 
 on:
   schedule:
-    - cron: "23 22 * * *" # 05:23 in Jakarta
+    - cron: "23 * * * *" # hourly, off the top of the hour when GitHub is busiest
   workflow_dispatch:
   push:
     branches: [master]
