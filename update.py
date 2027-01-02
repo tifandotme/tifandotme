@@ -12,9 +12,6 @@ import re
 import urllib.request
 
 USER = "tifandotme"
-RECENT_LINES = 4
-# Public repos that never get a line in the recent work list. Their stars still count.
-NEVER_SHOW = {USER, "renovate-branch-limit"}
 
 ROOT = pathlib.Path(__file__).parent
 # Text, soft text and hairline colours, from tifan.me
@@ -73,11 +70,9 @@ BODY = {
 QUERY = """
 query($user: String!) {
   user(login: $user) {
-    id
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
       pageInfo { hasNextPage }
       nodes {
-        name
         stargazerCount
       }
     }
@@ -85,32 +80,8 @@ query($user: String!) {
   prs: search(type: ISSUE, query: "author:USER is:pr is:public") { issueCount }
   merged: search(type: ISSUE, query: "author:USER is:pr is:merged is:public") { issueCount }
   issues: search(type: ISSUE, query: "author:USER is:issue is:public") { issueCount }
-  elsewhere: search(type: ISSUE, first: 1, query: "author:USER -user:USER is:public sort:created-desc") {
-    nodes {
-      ... on Issue { __typename url createdAt repository { nameWithOwner } }
-      ... on PullRequest { __typename url createdAt repository { nameWithOwner } }
-    }
-  }
 }
 """.replace("USER", USER)
-
-# shortcut: a feature or fix older than your last 100 commits in a repo is missed, page the history then
-COMMITS = """
-query($user: String!, $id: ID!) {
-  user(login: $user) {
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, isArchived: false, privacy: PUBLIC) {
-      nodes {
-        name
-        description
-        defaultBranchRef {
-          target { ... on Commit { history(first: 100, author: {id: $id}) { nodes { messageHeadline url authoredDate } } } }
-        }
-      }
-    }
-  }
-}
-"""
-
 
 def fetch(url, body=None):
     headers = {"User-Agent": USER}
@@ -220,39 +191,11 @@ def picture(title, layouts):
     )
 
 
-def about(description):
-    """Fits a repo description into the middle of a line, with Markdown escaped."""
-    text = re.sub(r"^(My|An?|The)\b", lambda word: word[0].lower(), (description or "").strip().rstrip("."))
-    return re.sub(r"([\\`*_\[\]<>])", r"\\\1", text)
-
-
-def recent(repos, elsewhere):
-    """Newest feature or fix per own repo, plus the newest thing opened in someone else's."""
-    opened = {"Issue": "opened an issue", "PullRequest": "opened a PR"}
-    items = [(node["createdAt"], node["url"], node["repository"]["nameWithOwner"], f", {opened[node['__typename']]},") for node in elsewhere]
-    for repo in repos:
-        if repo["name"] in NEVER_SHOW or not repo["defaultBranchRef"]:
-            continue
-        description = about(repo["description"])
-        commits = [
-            (commit["authoredDate"], commit["url"], repo["name"], f"{description and ', '}{description}, updated")
-            for commit in repo["defaultBranchRef"]["target"]["history"]["nodes"]
-            if re.match(r"(feat|fix)(\((?!deps)[^)]*\))?!?:", commit["messageHeadline"])
-        ]
-        items += [max(commits)] if commits else []
-    lines = []
-    for date, url, repo, what in sorted(items, reverse=True)[:RECENT_LINES]:
-        day = datetime.date.fromisoformat(date[:10])
-        lines.append(f"- **[{repo}]({url})**{what} {day.day} {day:%b}")
-    return "\n".join(lines)
-
-
 def main():
     page = fetch(f"https://github.com/users/{USER}/contributions")
     total = parse_total(page)
     weeks = weekly(page, total)
     data = graphql(QUERY, user=USER)
-    active = graphql(COMMITS, user=USER, id=data["user"]["id"])["user"]["repositories"]["nodes"]
     if data["user"]["repositories"]["pageInfo"]["hasNextPage"]:
         raise RuntimeError("More than 100 public repos: page the query, or the totals are too low")
 
@@ -274,10 +217,6 @@ def main():
 <!-- Written by update.py every day. Edit the text there, not here. -->
 
 <p>{image}</p>
-
-Recently worked on:
-
-{recent(active, data["elsewhere"]["nodes"])}
 """
     (ROOT / "README.md").write_text(readme)
 
